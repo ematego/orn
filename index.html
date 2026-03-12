@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lumino — X90z Digital Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ATELIER NOIR is a global digital studio crafting ultra-luxury brand identities, websites, ecommerce, SaaS interfaces, and immersive 3D web experiences for world-class clients." />
+  <meta name="keywords" content="luxury web design, branding, ecommerce, ui ux, three.js, studio, agency, SaaS, international, next.js, tailwindcss" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          },
+          colors: {
+            noir: '#0A0A0A',
+            ink: '#0F1115',
+            stone: '#CFCFD2',
+            champagne: '#E9E3D9',
+            gold: '#D4AF37',
+            fog: '#A7A7AD'
+          },
+          boxShadow: {
+            luxe: '0 10px 40px -10px rgba(0,0,0,0.45)',
+            glow: '0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px -20px rgba(212,175,55,0.4)'
+          },
+          backdropBlur: {
+            xs: '2px'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0B0C0E;
+      --card: #121319;
+      --panel: #0F1115;
+      --text: #EDEDED;
+      --muted: #A7A7AD;
+      --line: rgba(255,255,255,0.08);
+      --accent: #D4AF37;
+      --accent2: #8A6E2F;
+    }
+    html, body {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+overflow-x: hidden;
+    }
+    /* Global luxury flourishes */
+    .grain:before {
+      content: "";
+      pointer-events: none;
+      position: fixed; inset: -100px;
+      background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2000&auto=format&fit=crop');
+      opacity: .03; mix-blend-mode: soft-light;
+      filter: contrast(120%) grayscale(100%);
+      animation: grainMove 12s linear infinite;
+      z-index: 0;
+    }
+    @keyframes grainMove {
+      0% { transform: translate(0,0) }
+      50% { transform: translate(-10px,10px) }
+      100% { transform: translate(0,0) }
+    }
+    .lux-gradient {
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(212,175,55,.18), transparent 45%),
+                  radial-gradient(1000px 600px at 90% 10%, rgba(114, 92, 31, .16), transparent 50%),
+                  linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+    .divider {
+      height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+    .btn {
+      position: relative; display: inline-flex; align-items: center; gap: .6rem;
+      padding: .9rem 1.25rem; border-radius: 999px; font-weight: 600; letter-spacing: .2px;
+      border: 1px solid rgba(212,175,55,.35);
+      color: var(--text); background: linear-gradient(180deg, rgba(212,175,55,.10), rgba(212,175,55,.05));
+      transition: all .35s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(212,175,55,.35) }
+    .btn-ghost {
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.02);
+    }
+    .nav-link {
+      color: var(--muted);
+      transition: color .25s ease, transform .25s ease;
+    }
+    .nav-link:hover { color: var(--text); transform: translateY(-1px) }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px -30px rgba(0,0,0,.45);
+    }
+    .hover-raise { transition: transform .4s ease, box-shadow .4s ease; }
+    .hover-raise:hover { transform: translateY(-6px); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6) }
+    .tag {
+      border: 1px solid rgba(255,255,255,.12);
+      padding: .35rem .65rem; border-radius: 999px; font-size: .75rem; color: var(--muted);
+      background: rgba(255,255,255,.02);
+    }
+    .title-xxl {
+      font-family: 'Playfair Display', serif; letter-spacing: .3px; line-height: 1.02;
+    }
+    .title-xl { font-family: 'Playfair Display', serif; line-height: 1.1 }
+    .hero-ambient {
+      position: absolute; inset: -10% -10% auto -10%; height: 120%;
+      background: radial-gradient(600px 400px at 20% 10%, rgba(212,175,55,.15), transparent 70%),
+                  radial-gradient(800px 500px at 90% 20%, rgba(150, 120, 48, .12), transparent 70%);
+      filter: blur(40px); opacity: .6; pointer-events: none;
+    }
+    .clip-img {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .scroll-section {
+      scroll-margin-top: 96px;
+    }
+    .stagger > * { opacity: 0; transform: translateY(12px); }
+    .lux-shadow { box-shadow: 0 12px 40px -20px rgba(212,175,55,.35) }
+    /* Responsive helpers */
+    @media (min-width: 1536px) {
+      .container-w { max-width: 1400px; }
+    }
+    @media (min-width: 1920px) {
+      .container-w { max-width: 1680px; }
+      .title-xxl { font-size: 6rem !important; }
+    }
+    
+
+
+    
+  </style>
+</head>
+<body class="grain lux-gradient relative">
+  <!-- Global Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto container-w px-5 lg:px-10">
+      <div class="mt-4 rounded-2xl backdrop-blur-xs border border-white/10 bg-[color:var(--panel)]/70">
+        <div class="flex items-center justify-between px-4 md:px-6 py-4">
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[color:var(--accent)]/70 to-[color:var(--accent2)]/60 ring-1 ring-white/20"></div>
+            <div class="leading-tight">
+              <div class="font-extrabold tracking-wide text-lg">Lumino studio</div>
+              <div class="text-[11px] uppercase tracking-[.25em] text-[color:var(--muted)]">digital Art</div>
+            </div>
+          </a>
+          <nav class="hidden lg:flex items-center gap-8" style="font-size: 13px;">
+            <a class="nav-link" href="#home">Home</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#studio">Studio</a>
+            <div class="relative group">
+              <button class="nav-link">Services</button>
+              <div class="absolute hidden group-hover:block mt-3 w-[540px] right-0 card p-4">
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                  <a href="#services" class="tag">Overview</a>
+                  <a href="#service-web" class="tag">Web Development</a>
+                  <a href="#service-uiux" class="tag">UI/UX Design</a>
+                  <a href="#service-brand" class="tag">Brand Identity</a>
+                  <a href="#service-mockups" class="tag">Product Mockups</a>
+                  <a href="#technologies" class="tag">Technologies</a>
+                </div>
+              </div>
+            </div>
+            <a class="nav-link" href="#portfolio">Work</a>
+            <a class="nav-link" href="#case-studies">Case Studies</a>
+            <a class="nav-link" href="#blog">Insights</a>
+            <a class="nav-link" href="#careers">Careers</a>
+            <a class="nav-link" href="#testimonials">Testimonials</a>
+            <a class="nav-link" href="#contact">Contact</a>
+          </nav>
+          <div class="flex items-center gap-3">
+           
+            <button id="mobileToggle" aria-label="Open Menu" class="inline-flex lg:hidden btn-ghost rounded-full p-2 border border-white/10">
+              <svg width="22" height="22" fill="none" stroke="currentColor"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 px-4 md:px-6 pb-4">
+          <div class="grid grid-cols-2 gap-3 pt-4 text-sm">
+            <a class="tag" href="#home">Home</a>
+            <a class="tag" href="#about">About</a>
+            <a class="tag" href="#studio">Studio</a>
+            <a class="tag" href="#services">Services</a>
+            <a class="tag" href="#service-web">Web Development</a>
+            <a class="tag" href="#service-uiux">UI/UX</a>
+            <a class="tag" href="#service-brand">Branding</a>
+            <a class="tag" href="#service-mockups">Product Mockups</a>
+            <a class="tag" href="#portfolio">Portfolio</a>
+            <a class="tag" href="#case-studies">Case Studies</a>
+            <a class="tag" href="#process">Process</a>
+            <a class="tag" href="#technologies">Technologies</a>
+            <a class="tag" href="#blog">Insights</a>
+            <a class="tag" href="#careers">Careers</a>
+            <a class="tag" href="#testimonials">Testimonials</a>
+            <a class="tag" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="pt-36 md:pt-40">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+  <!-- Hero Ambient -->
+  <div class="absolute inset-0 w-full h-full bg-[radial-gradient(600px_400px_at_20%_10%,rgba(212,175,55,0.15),transparent_70%),radial-gradient(800px_500px_at_90%_20%,rgba(150,120,48,0.12),transparent_70%)] blur-3xl opacity-60 pointer-events-none lg:blur-[40px] lg:opacity-60"></div>
+
+  <div class="container-w mx-auto px-5 lg:px-10">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <!-- Text Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap gap-3">
+          <span class="tag">Global Luxury Digital Studio</span>
+          <span class="tag">Since 2023</span>
+          <span class="tag">New York • Paris • Dubai • Singapore</span>
+        </div>
+
+        <h1 class="title-xxl text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight">
+          Crafting iconic digital experiences for visionary brands.
+        </h1>
+
+        <p class="text-base md:text-lg lg:text-xl text-[color:var(--muted)] max-w-2xl">
+          From custom websites and high-converting landing pages to interactive 3D web experiences, full digital brand identities, e-commerce solutions, and advanced UI/UX – we elevate your business and make it stand out globally.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="btn flex items-center gap-2">Start Your Project
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9h12M9 3l6 6-6 6"/>
+            </svg>
+          </a>
+          <a href="#portfolio" class="btn btn-ghost">Explore Work</a>
+          <a href="#services" class="btn btn-ghost">Our Services</a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 pt-4">
+          <div>
+            <div class="text-2xl md:text-3xl font-extrabold">30+</div>
+            <div class="text-xs md:text-sm text-[color:var(--muted)]">Projects Delivered</div>
+          </div>
+          <div class="divider w-8 md:w-12"></div>
+          <div>
+            <div class="text-2xl md:text-3xl font-extrabold">38</div>
+            <div class="text-xs md:text-sm text-[color:var(--muted)]">Countries Served</div>
+          </div>
+          <div class="divider w-8 md:w-12"></div>
+          <div>
+            <div class="text-2xl md:text-3xl font-extrabold">3 yrs</div>
+            <div class="text-xs md:text-sm text-[color:var(--muted)]">Proven Excellence</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="lg:col-span-5">
+        <div class="card hover-raise flex flex-col">
+          <div class="clip-img">
+           <video class="w-full h-64 md:h-80 lg:h-[420px] object-cover" autoplay muted loop playsinline>
+  <source src="X90z-V/Lumino Studio Cinematic Showcase_720p_caption.mp4" type="video/mp4">
+  
+</video>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <div class="uppercase tracking-[.2em] text-xs text-[color:var(--muted)]">Featured</div>
+              <div class="font-semibold">E-commerce Product Design</div>
+            </div>
+            <a href="#case-study-1" class="btn btn-ghost text-xs md:text-sm">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills / Tags -->
+    <div class="mt-8 md:mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+      <div class="card p-4">
+        <div class="text-sm text-[color:var(--muted)] mb-2">Core Stack</div>
+        <div class="flex flex-wrap gap-2"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TailwindCSS</span><span class="tag">TypeScript</span></div>
+      </div>
+      <div class="card p-4">
+        <div class="text-sm text-[color:var(--muted)] mb-2">Experience</div>
+        <div class="flex flex-wrap gap-2"><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">Framer Motion</span><span class="tag">GSAP</span></div>
+      </div>
+      <div class="card p-4">
+        <div class="text-sm text-[color:var(--muted)] mb-2">Standards</div>
+        <div class="flex flex-wrap gap-2"><span class="tag">A11y</span><span class="tag">SEO</span><span class="tag">PWA</span><span class="tag">Cores Web Vitals</span></div>
+      </div>
+      <div class="card p-4">
+        <div class="text-sm text-[color:var(--muted)] mb-2">Cloud</div>
+        <div class="flex flex-wrap gap-2"><span class="tag">Vercel</span><span class="tag">AWS</span><span class="tag">Cloudflare</span><span class="tag">Stripe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Featured Services -->
+    <section id="services" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-10">
+          <h2 class="title-xl text-3xl md:text-5xl">Services Overview</h2>
+          <a href="#service-web" class="btn btn-ghost">Explore All</a>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <a href="X90z- web dev.html" class="card p-6 hover-raise block">
+            <div class="flex items-center justify-between">
+              <div class="text-lg font-semibold">Web Development</div>
+              <span class="tag">View project</span>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">Design and development of modern websites and web applications
+using technologies like Next.js, React, and API integrations.
+Focused on performance, responsiveness, and clean user experience.</p>
+            <div class="mt-4 clip-img">
+              <img class="h-40 w-full object-cover" src="X90z-pic/X90z-web dev.png" alt="Web dev" />
+            </div>
+          </a>
+          <a href="https://idyllic-lily-f86d9f.netlify.app/" class="card p-6 hover-raise block">
+            <div class="flex items-center justify-between">
+              <div class="text-lg font-semibold">UI/UX Design</div>
+              <span class="tag">View project</span>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">Designing visually engaging, responsive interfaces that provide intuitive and seamless user experiences.</p>
+            <div class="mt-4 clip-img">
+              <img class="h-40 w-full object-cover" src="" alt="UIUX" />
+            </div>
+          </a>
+          <a href="https://lumino-aether-analytics.designarena.ai" class="card p-6 hover-raise block">
+            <div class="flex items-center justify-between">
+              <div class="text-lg font-semibold">view project</div>
+              <span class="tag">Identity</span>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">Timeless visual systems, logo suites, and comprehensive brand guidelines.</p>
+            <div class="mt-4 clip-img">
+              <img class="h-40 w-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Branding" />
+            </div>
+          </a>
+          <a href="#service-mockups" class="card p-6 hover-raise block">
+            <div class="flex items-center justify-between">
+              <div class="text-lg font-semibold">Product Mockups</div>
+              <span class="tag">view project</span>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">Hyper-realistic mockups and visuals engineered to convert and scale.</p>
+            <div class="mt-4 clip-img">
+              <img class="h-40 w-full object-cover" src="https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?q=80&w=1600&auto=format&fit=crop" alt="Mockups" />
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+ <section id="service-web" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="title-xl text-3xl md:text-5xl">Web Development Service</h2>
+          <a href="#contact" class="btn btn-ghost">Request Proposal</a>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-6">
+            <p class="text-[color:var(--muted)]">From high-converting landing pages to enterprise-grade web apps, our engineering is designed for speed, security, and scale.</p>
+            <div class="divider my-6"></div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <div class="font-semibold mb-2">Web Skills & Services</div>
+                <ul class="space-y-1 text-[color:var(--muted)]">
+                  <li>– E-commerce Website Development</li>
+                  <li>– Business & Corporate Website Design</li>
+                  <li>– High-converting Landing Pages</li>
+                  <li>– Portfolio & Personal Websites</li>
+                  <li>– Website Redesign & Optimization</li>
+                  <li>– Advanced UI/UX Design (Web & Dashboard)</li>
+                  <li>– 3D Web Experiences with Three.js</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-semibold mb-2">Engineering & Ops</div>
+                <ul class="space-y-1 text-[color:var(--muted)]">
+                  <li>– Animated & Interactive Web Components</li>
+                  <li>– Custom Admin Panels</li>
+                  <li>– SEO Optimization & Performance Tuning</li>
+                  <li>– Responsive Design for All Devices</li>
+                  <li>– Website Maintenance & Management</li>
+                  <li>– Web App & SaaS Development</li>
+                  <li>– Online Marketplace & Booking Systems</li>
+                </ul>
+              </div>
+            </div>
+            <div class="divider my-6"></div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="card p-4">
+                <div class="font-semibold">Next.js SSR</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">SEO + edge rendering for global speed.</p>
+              </div>
+              <div class="card p-4">
+                <div class="font-semibold">Design Systems</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">Tokens, themes, Figma <> code parity.</p>
+              </div>
+              <div class="card p-4">
+                <div class="font-semibold">Compliance</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">WCAG 2.2, GDPR, SOC2 ready pipelines.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Deliverables</div>
+            <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+              <li>Technical architecture</li>
+              <li>Component library</li>
+              <li>Performance report</li>
+              <li>QA & accessibility audit</li>
+              <li>Release plan & handbook</li>
+            </ul>
+            <div class="divider my-6"></div>
+            <div class="font-semibold">Timeline</div>
+            <p class="text-[color:var(--muted)]">6–12 weeks (scope dependent)</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="service-uiux" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="title-xl text-3xl md:text-5xl">UI/UX Design Service</h2>
+          <a href="#portfolio-uiux" class="btn btn-ghost">See UI/UX Work</a>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-6">
+            <p class="text-[color:var(--muted)]">We craft interfaces that respect attention and drive action—grounded in research, prototyped in fidelity, and measured post-launch.</p>
+            <div class="divider my-6"></div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <div class="font-semibold mb-2">Methods</div>
+                <ul class="space-y-1 text-[color:var(--muted)]">
+                  <li>– Stakeholder & user interviews</li>
+                  <li>– Task analysis & journey mapping</li>
+                  <li>– Wireframes to high‑fidelity</li>
+                  <li>– Interactive prototypes</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-semibold mb-2">Outcomes</div>
+                <ul class="space-y-1 text-[color:var(--muted)]">
+                  <li>– Usability & accessibility gains</li>
+                  <li>– Conversion & activation lifts</li>
+                  <li>– Reduced support burden</li>
+                  <li>– Scalable design systems</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Artifacts</div>
+            <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+              <li>Research summary</li>
+              <li>UX flows & IA</li>
+              <li>Design tokens</li>
+              <li>Prototype links</li>
+              <li>Handoff spec</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="service-brand" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="title-xl text-3xl md:text-5xl">Brand Identity Service</h2>
+          <a href="#portfolio-branding" class="btn btn-ghost">Branding Work</a>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-6">
+            <p class="text-[color:var(--muted)]">We build adaptive brand systems for digital reality: flexible, unmistakable, and globally coherent.</p>
+            <div class="divider my-6"></div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <div class="font-semibold">Digital Brand Identity Services</div>
+                <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+                  <li>– Logo design (main and secondary)</li>
+                  <li>– Brand naming</li>
+                  <li>– Website UI design</li>
+                  <li>– Brand color systems</li>
+                  <li>– Digital marketing assets</li>
+                  <li>– Social media templates</li>
+                  <li>– Brand guidelines</li>
+                  <li>– Icons and illustrations</li>
+                  <li>– Optional logo animation</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-semibold">Approach</div>
+                <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+                  <li>– Competitive and category mapping</li>
+                  <li>– Typographic exploration</li>
+                  <li>– Motion & sound brand accents</li>
+                  <li>– Localization strategy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Deliverables</div>
+            <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+              <li>Logo suite & lockups</li>
+              <li>Color, type, grid systems</li>
+              <li>Do/Don't usage rules</li>
+              <li>Launch toolkit</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="service-mockups" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="title-xl text-3xl md:text-5xl">Product Mockups Service</h2>
+          <a href="#portfolio" class="btn btn-ghost">See Results</a>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-6">
+            <p class="text-[color:var(--muted)]">We create e‑commerce visuals that sell: tactile lighting, editorial composition, and device‑ready assets.</p>
+            <div class="divider my-6"></div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <div class="font-semibold">E-commerce Product Design</div>
+                <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+                  <li>– Product mockups</li>
+                  <li>– Product showcase visuals</li>
+                  <li>– Realistic marketing visuals</li>
+                  <li>– Conversion-focused presentation</li>
+                </ul>
+              </div>
+              <div>
+                <div class="font-semibold">Production</div>
+                <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+                  <li>– 3D/CGI pipelines</li>
+                  <li>– Retouch & grading</li>
+                  <li>– Variant & personalization sets</li>
+                  <li>– Omnichannel export</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">KPI Focus</div>
+            <ul class="mt-2 space-y-1 text-[color:var(--muted)]">
+              <li>Increased AOV</li>
+              <li>Improved PDP conversion</li>
+              <li>Reduced returns via clarity</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- Featured Projects -->
+    <section id="portfolio" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-10">
+          <h2 class="title-xl text-3xl md:text-5xl">Featured Projects</h2>
+          <div class="flex gap-3">
+            <a href="#portfolio-web" class="tag">Web</a>
+            <a href="#portfolio-branding" class="tag">Branding</a>
+            <a href="#portfolio-uiux" class="tag">UI/UX</a>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- 10 sample projects -->
+          <a href="#project-1" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=1600&auto=format&fit=crop" alt="E-commerce Store" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Maison Véra — E‑commerce</h3>
+                <span class="tag">Next.js</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Luxury skincare store with headless commerce and 23% CVR lift.</p>
+            </div>
+          </a>
+          <a href="#project-2" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop" alt="Corporate" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Helios Capital — Corporate</h3>
+                <span class="tag">SSR</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Investor-grade site with audited accessibility and blazing performance.</p>
+            </div>
+          </a>
+          <a href="#project-3" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1600&auto=format&fit=crop" alt="Luxury Brand" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Elysian Maison — Brand Identity</h3>
+                <span class="tag">Brand</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Complete identity system with cinematic launch and guidelines.</p>
+            </div>
+          </a>
+          <a href="#project-4" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1600&auto=format&fit=crop" alt="SaaS UI" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">AstraCloud — SaaS Dashboard</h3>
+                <span class="tag">Design System</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Advanced metrics UI with role-based modular components.</p>
+            </div>
+          </a>
+          <a href="#project-5" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1542393545-10f5cde2c810?q=80&w=1600&auto=format&fit=crop" alt="Portfolio" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Studio Kintaro — Portfolio</h3>
+                <span class="tag">Framer</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Minimal portfolio with editorial layout and parallax scenes.</p>
+            </div>
+          </a>
+          <a href="#project-6" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?q=80&w=1600&auto=format&fit=crop" alt="Landing" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">NovaPay — Landing Page</h3>
+                <span class="tag">A/B</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">High-velocity funnel with multivariate testing and 34% lift.</p>
+            </div>
+          </a>
+          <a href="#project-7" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" alt="Booking" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">LuxeStay — Booking Platform</h3>
+                <span class="tag">Stripe</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">End-to-end bookings with realtime inventory and 3D tours.</p>
+            </div>
+          </a>
+          <a href="#project-8" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1600&auto=format&fit=crop" alt="Marketplace" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Artefakt — Marketplace UI</h3>
+                <span class="tag">Microservices</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Curated artisan marketplace with advanced search and curation.</p>
+            </div>
+          </a>
+          <a href="#project-9" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Responsive" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">NexaBank — Responsive Redesign</h3>
+                <span class="tag">Perf</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">WCAG 2.2 AA, 99 Lighthouse, +48% mobile retention.</p>
+            </div>
+          </a>
+          <a href="#project-10" class="card hover-raise overflow-hidden block">
+            <img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop" alt="3D" />
+            <div class="p-5">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Orbit Lab — 3D Web Experience</h3>
+                <span class="tag">Three.js</span>
+              </div>
+              <p class="text-[color:var(--muted)] mt-2">Real-time interactive hero with GPU particles and physics.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 class="title-xl text-3xl md:text-5xl mb-4">Why Choose Our Studio</h2>
+            <p class="text-[color:var(--muted)] max-w-xl">Our work blends strategic clarity with artisan-level detail. We commit to measurable results, sustainable operations, and white‑glove communication across time zones.</p>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="card p-5">
+                <div class="font-semibold">Conversion Centric</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">Architecture backed by analytics and experimentation.</p>
+              </div>
+              <div class="card p-5">
+                <div class="font-semibold">Design Systems</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">Scalable Figma libraries with tokenized themes.</p>
+              </div>
+              <div class="card p-5">
+                <div class="font-semibold">Performance</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">Edge-first delivery and Core Web Vitals mastery.</p>
+              </div>
+              <div class="card p-5">
+                <div class="font-semibold">Security</div>
+                <p class="text-sm text-[color:var(--muted)] mt-1">Enterprise-grade auth, SAST, and privacy by design.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card p-4">
+            <div class="clip-img">
+              <img class="h-[420px] w-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="Studio craft" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="studio" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between">
+          <h2 class="title-xl text-3xl md:text-5xl">Studio Capabilities</h2>
+          <a href="#process" class="btn btn-ghost">Our Process</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <div class="card p-6">
+            <div class="text-sm text-[color:var(--muted)]">Strategy</div>
+            <ul class="mt-3 space-y-2 text-[color:var(--muted)]">
+              <li>Positioning & Narrative</li>
+              <li>Customer Journey Mapping</li>
+              <li>Information Architecture</li>
+              <li>Experiment Design</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <div class="text-sm text-[color:var(--muted)]">Design</div>
+            <ul class="mt-3 space-y-2 text-[color:var(--muted)]">
+              <li>Design Systems & Tokens</li>
+              <li>Advanced UI/UX</li>
+              <li>Brand Identity & Guidelines</li>
+              <li>Motion & Micro‑interactions</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <div class="text-sm text-[color:var(--muted)]">Engineering</div>
+            <ul class="mt-3 space-y-2 text-[color:var(--muted)]">
+              <li>Next.js + Edge Functions</li>
+              <li>Headless Commerce</li>
+              <li>Analytics & CDP Integrations</li>
+              <li>Three.js & WebGL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Overview -->
+    <section id="process" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-8">Our Process</h2>
+        <div class="grid md:grid-cols-5 gap-4">
+          <div class="card p-5">
+            <div class="tag mb-3">01</div>
+            <div class="font-semibold">Discovery</div>
+            <p class="text-sm text-[color:var(--muted)] mt-1">Stakeholder interviews, audit, KPI alignment.</p>
+          </div>
+          <div class="card p-5">
+            <div class="tag mb-3">02</div>
+            <div class="font-semibold">Strategy</div>
+            <p class="text-sm text-[color:var(--muted)] mt-1">IA, journeys, success metrics, roadmap.</p>
+          </div>
+          <div class="card p-5">
+            <div class="tag mb-3">03</div>
+            <div class="font-semibold">Design</div>
+            <p class="text-sm text-[color:var(--muted)] mt-1">Systems, prototypes, content architecture.</p>
+          </div>
+          <div class="card p-5">
+            <div class="tag mb-3">04</div>
+            <div class="font-semibold">Engineering</div>
+            <p class="text-sm text-[color:var(--muted)] mt-1">Iterative sprints, QA, security reviews.</p>
+          </div>
+          <div class="card p-5">
+            <div class="tag mb-3">05</div>
+            <div class="font-semibold">Scale</div>
+            <p class="text-sm text-[color:var(--muted)] mt-1">A/B testing, growth loops, ownership transfer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Highlights -->
+    <section id="case-studies" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-10">
+          <h2 class="title-xl text-3xl md:text-5xl">Case Study Highlights</h2>
+          <a href="#case-study-1" class="btn btn-ghost">Read Case Studies</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Case 1 -->
+          <a id="case-study-1" href="#case-detail-1" class="card p-0 hover-raise block">
+            <img class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1543342386-1dcd4f3bb0b7?q=80&w=1600&auto=format&fit=crop" alt="Elysian" />
+            <div class="p-6 space-y-2">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">Elysian Maison</h3>
+                <span class="tag">Brand + Web</span>
+              </div>
+              <p class="text-[color:var(--muted)]">Elevated e‑commerce with brand film, +23% AOV, +31% CVR.</p>
+            </div>
+          </a>
+          <!-- Case 2 -->
+          <a href="#case-detail-2" class="card p-0 hover-raise block">
+            <img class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="AstraCloud" />
+            <div class="p-6 space-y-2">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">AstraCloud</h3>
+                <span class="tag">SaaS</span>
+              </div>
+              <p class="text-[color:var(--muted)]">Modular dashboard UX, +40% activation, NPS 72.</p>
+            </div>
+          </a>
+          <!-- Case 3 -->
+          <a href="#case-detail-3" class="card p-0 hover-raise block">
+            <img class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="LuxeStay" />
+            <div class="p-6 space-y-2">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold">LuxeStay</h3>
+                <span class="tag">Platform</span>
+              </div>
+              <p class="text-[color:var(--muted)]">Realtime booking + 3D tours, +28% occupancy.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section id="technologies" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-8">
+          <h2 class="title-xl text-3xl md:text-5xl">Technology Stack</h2>
+          <div class="flex gap-3">
+            <span class="tag">Modern JavaScript</span>
+            <span class="tag">3D Web</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="card p-6">
+            <div class="font-semibold mb-2">Frontend</div>
+            <ul class="text-[color:var(--muted)] space-y-1">
+              <li>React, Next.js 14</li>
+              <li>TypeScript, TailwindCSS</li>
+              <li>Framer Motion, GSAP</li>
+              <li>Webpack, Vite</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold mb-2">Backend</div>
+            <ul class="text-[color:var(--muted)] space-y-1">
+              <li>Node.js, Edge Functions</li>
+              <li>Prisma, PostgreSQL</li>
+              <li>GraphQL, REST</li>
+              <li>Auth0, NextAuth</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold mb-2">Commerce & Data</div>
+            <ul class="text-[color:var(--muted)] space-y-1">
+              <li>Shopify Headless, Medusa</li>
+              <li>Stripe, Braintree</li>
+              <li>Segment, GA4, Mixpanel</li>
+              <li>Algolia, Elastic</li>
+            </ul>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold mb-2">3D & Motion</div>
+            <ul class="text-[color:var(--muted)] space-y-1">
+              <li>Three.js, R3F, Cannon</li>
+              <li>glTF, Blender Pipelines</li>
+              <li>Postprocessing, SSR</li>
+              <li>WebGPU (experimental)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-8">Testimonials</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-6">
+            <div class="flex items-center gap-3">
+              <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="">
+              <div>
+                <div class="font-semibold">Clara Beaumont</div>
+                <div class="text-xs text-[color:var(--muted)]">CMO, Elysian Maison</div>
+              </div>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">They translated our heritage into a living, digital flagship. Results exceeded board expectations within 90 days.</p>
+          </div>
+          <div class="card p-6">
+            <div class="flex items-center gap-3">
+              <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=800&auto=format&fit=crop" alt="">
+              <div>
+                <div class="font-semibold">Rishabh Saini</div>
+                <div class="text-xs text-[color:var(--muted)]">Head of Product, AstraCloud</div>
+              </div>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">Our activation rate jumped 40%. Their system thinking saved months of engineering debt.</p>
+          </div>
+          <div class="card p-6">
+            <div class="flex items-center gap-3">
+              <img class="w-10 h-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=800&auto=format&fit=crop" alt="">
+              <div>
+                <div class="font-semibold">Sofia Álvarez</div>
+                <div class="text-xs text-[color:var(--muted)]">Founder, Artefakt</div>
+              </div>
+            </div>
+            <p class="text-[color:var(--muted)] mt-3">A rare balance of elegance and rigor. Our marketplace finally feels premium and fast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog / Insights -->
+    <section id="blog" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-8">
+          <h2 class="title-xl text-3xl md:text-5xl">Insights</h2>
+          <a href="#blog" class="btn btn-ghost">All Articles</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="#blog-1" class="card p-5 hover-raise block">
+            <div class="tag mb-3">Strategy</div>
+            <h3 class="font-semibold">Designing for Luxury: The Psychology of Restraint</h3>
+            <p class="text-[color:var(--muted)] mt-2">How minimalism amplifies perceived value and trust.</p>
+          </a>
+          <a href="#blog-2" class="card p-5 hover-raise block">
+            <div class="tag mb-3">Tech</div>
+            <h3 class="font-semibold">Edge-first Next.js Architectures for Global Brands</h3>
+            <p class="text-[color:var(--muted)] mt-2">Latency budgets, geo-routing, and cache strategies.</p>
+          </a>
+          <a href="#blog-3" class="card p-5 hover-raise block">
+            <div class="tag mb-3">Experience</div>
+            <h3 class="font-semibold">Motion as Craft: Micro‑interactions that Convert</h3>
+            <p class="text-[color:var(--muted)] mt-2">When and how subtle motion drives clarity and action.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="card p-8 md:p-10 flex flex-col md:flex-row items-center md:items-end justify-between gap-6">
+          <div>
+            <div class="tag">Availability: Q2 2026</div>
+            <h3 class="title-xl text-2xl md:text-4xl mt-2">Let’s build something iconic together.</h3>
+            <p class="text-[color:var(--muted)] mt-2">We accept a limited number of engagements each quarter.</p>
+          </div>
+          <a href="#contact" class="btn">Start a Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl">About Us</h2>
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <div class="card p-6">
+            <div class="font-semibold">Our Ethos</div>
+            <p class="text-[color:var(--muted)] mt-2">We are a collective of designers, engineers, and strategists aligned by a shared pursuit: precision, beauty, and meaningful outcomes.</p>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold">Global Footprint</div>
+            <p class="text-[color:var(--muted)] mt-2">Operating across four time zones with localized insights, multilingual content, and rigorous delivery standards.</p>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold">Impact & Responsibility</div>
+            <p class="text-[color:var(--muted)] mt-2">We power our stack with low-carbon infrastructure and prioritize inclusive design practices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Detailed Pages -->
+   
+    <!-- Portfolio Categories -->
+    <section id="portfolio-web" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-6">Portfolio — Web Projects</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Helios Capital</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Corporate site with investor portal, 99 Lighthouse.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">NovaPay</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Fintech landing with live pricing and auth flows.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">NexaBank</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Accessibility-first redesign with design tokens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio-branding" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-6">Portfolio — Branding Projects</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1516637090014-cb1ab0d08fc7?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Elysian Maison</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Logo suite, typographic system, guidelines.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Atelier Ponto</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Artisan brand with motion identity.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Arclight Hotels</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Hospitality identity and signage system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio-uiux" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-6">Portfolio — UI/UX Projects</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">AstraCloud</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Analytics UI with modular widgets.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1551281044-8a5d2be3c035?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Orbit Lab</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">3D interaction controls & scene editor UX.</p>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden hover-raise">
+            <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="">
+            <div class="p-5">
+              <div class="font-semibold">Artefakt</div>
+              <p class="text-[color:var(--muted)] text-sm mt-1">Curated browsing with taste profiles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Detail Pages -->
+    <section id="case-detail-1" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between">
+          <h2 class="title-xl text-3xl md:text-5xl">Case Study: Elysian Maison</h2>
+          <span class="tag">Brand + Ecommerce</span>
+        </div>
+        <div class="grid lg:grid-cols-4 gap-6 mt-6">
+          <div class="lg:col-span-3 card p-6">
+            <h3 class="font-semibold">Project Overview</h3>
+            <p class="text-[color:var(--muted)] mt-2">A heritage skincare brand seeking a digital flagship that respects legacy while accelerating growth.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Problem</h3>
+            <p class="text-[color:var(--muted)] mt-2">Outdated brand presence, scattered assets, and PDPs that failed to convey quality.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Research</h3>
+            <p class="text-[color:var(--muted)] mt-2">Interviews revealed trust gaps around ingredients and authenticity; competitive audit identified whitespace in editorial storytelling.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Design Process</h3>
+            <p class="text-[color:var(--muted)] mt-2">Built a modular brand system, editorial templates, and elevated product photography guidelines; prototype tested across 3 markets.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Development</h3>
+            <p class="text-[color:var(--muted)] mt-2">Next.js headless Shopify, localized content, edge caching, and analytics pipelines with GA4 + Segment.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Final Result</h3>
+            <p class="text-[color:var(--muted)] mt-2">+23% AOV, +31% CVR, and significant press coverage. Global roll-out in 6 weeks.</p>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Visual Mockups</div>
+            <div class="mt-3 space-y-3">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1542393545-10f5cde2c810?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1516637090014-cb1ab0d08fc7?q=80&w=1600&auto=format&fit=crop" alt="">
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-detail-2" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between">
+          <h2 class="title-xl text-3xl md:text-5xl">Case Study: AstraCloud</h2>
+          <span class="tag">SaaS</span>
+        </div>
+        <div class="grid lg:grid-cols-4 gap-6 mt-6">
+          <div class="lg:col-span-3 card p-6">
+            <h3 class="font-semibold">Project Overview</h3>
+            <p class="text-[color:var(--muted)] mt-2">A data platform needed a dashboard that scales from SMB to enterprise without complexity creep.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Problem</h3>
+            <p class="text-[color:var(--muted)] mt-2">Feature sprawl, unclear IA, poor first-time-to-value.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Research</h3>
+            <p class="text-[color:var(--muted)] mt-2">Usage analytics and card sorting led to a modular layout and role-based defaults.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Design Process</h3>
+            <p class="text-[color:var(--muted)] mt-2">Componentized widgets, tokenized themes, and motion cues to teach interaction.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Development</h3>
+            <p class="text-[color:var(--muted)] mt-2">Next.js app router, server actions, charting via D3, and RBAC integration.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Final Result</h3>
+            <p class="text-[color:var(--muted)] mt-2">+40% activation, +27% retention at 90 days, NPS 72.</p>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Visual Mockups</div>
+            <div class="mt-3 space-y-3">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1600&auto=format&fit=crop" alt="">
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-detail-3" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between">
+          <h2 class="title-xl text-3xl md:text-5xl">Case Study: LuxeStay</h2>
+          <span class="tag">Booking Platform</span>
+        </div>
+        <div class="grid lg:grid-cols-4 gap-6 mt-6">
+          <div class="lg:col-span-3 card p-6">
+            <h3 class="font-semibold">Project Overview</h3>
+            <p class="text-[color:var(--muted)] mt-2">Boutique hospitality brand requiring realtime booking and immersive property discovery.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Problem</h3>
+            <p class="text-[color:var(--muted)] mt-2">Legacy booking engine and inconsistent brand experience hindered occupancy.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Research</h3>
+            <p class="text-[color:var(--muted)] mt-2">Heatmaps and interviews identified blocked flows and missing trust signals.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Design Process</h3>
+            <p class="text-[color:var(--muted)] mt-2">Reframed as a guided journey with 3D tours and context-aware pricing panels.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Development</h3>
+            <p class="text-[color:var(--muted)] mt-2">Next.js, websockets inventory, Stripe, and Three.js property explorer.</p>
+            <div class="divider my-6"></div>
+            <h3 class="font-semibold">Final Result</h3>
+            <p class="text-[color:var(--muted)] mt-2">+28% occupancy and higher guest satisfaction across markets.</p>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Visual Mockups</div>
+            <div class="mt-3 space-y-3">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=1600&auto=format&fit=crop" alt="">
+              <img class="clip-img w-full h-28 object-cover" src="https://images.unsplash.com/photo-1516637090014-cb1ab0d08fc7?q=80&w=1600&auto=format&fit=crop" alt="">
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Careers -->
+    <section id="careers" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="title-xl text-3xl md:text-5xl">Careers</h2>
+          <a href="#contact" class="btn btn-ghost">Introduce Yourself</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card p-6">
+            <div class="font-semibold">Senior Product Designer</div>
+            <p class="text-[color:var(--muted)] mt-2">8+ years, systems thinker, motion fluent. Remote EU/US.</p>
+            <div class="mt-4 flex gap-2">
+              <span class="tag">Figma</span><span class="tag">Systems</span><span class="tag">Motion</span>
+            </div>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold">Lead Frontend Engineer</div>
+            <p class="text-[color:var(--muted)] mt-2">Next.js expert, TypeScript, performance & a11y maestro.</p>
+            <div class="mt-4 flex gap-2">
+              <span class="tag">Next.js</span><span class="tag">R3F</span><span class="tag">Perf</span>
+            </div>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold">3D Web Artist</div>
+            <p class="text-[color:var(--muted)] mt-2">Three.js, Blender, postprocessing. Love for light & material.</p>
+            <div class="mt-4 flex gap-2">
+              <span class="tag">Three.js</span><span class="tag">glTF</span><span class="tag">Motion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Page -->
+    <section id="studio-more" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-6">Inside the Studio</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card p-6">
+            <div class="font-semibold">Culture</div>
+            <p class="text-[color:var(--muted)] mt-2">We favor clarity, autonomy, and kindness. We document decisions and celebrate craftsmanship.</p>
+          </div>
+          <div class="card p-6">
+            <div class="font-semibold">Tooling</div>
+            <p class="text-[color:var(--muted)] mt-2">Linear, Notion, Figma, Storybook, Vercel, and robust CI with previews for every PR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 card p-6">
+            <h2 class="title-xl text-3xl md:text-5xl">Start a Project</h2>
+            <p class="text-[color:var(--muted)] mt-2">We respond within 2 business days. All inquiries are confidential.</p>
+            <form class="mt-6 grid md:grid-cols-2 gap-4" onsubmit="event.preventDefault(); document.getElementById('formStatus').classList.remove('hidden');">
+              <div>
+                <label class="text-sm text-[color:var(--muted)]">Full Name</label>
+                <input class="mt-1 w-full bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-[color:var(--accent)]/60" required>
+              </div>
+              <div>
+                <label class="text-sm text-[color:var(--muted)]">Email</label>
+                <input type="email" class="mt-1 w-full bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-[color:var(--accent)]/60" required>
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-sm text-[color:var(--muted)]">Company / Brand</label>
+                <input class="mt-1 w-full bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-[color:var(--accent)]/60">
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-sm text-[color:var(--muted)]">What are you building?</label>
+                <textarea rows="5" class="mt-1 w-full bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-[color:var(--accent)]/60" placeholder="Tell us about goals, timeline, and constraints."></textarea>
+              </div>
+              <div class="md:col-span-2 flex items-center justify-between">
+                <div class="flex gap-2">
+                  <span class="tag">Web</span>
+                  <span class="tag">Brand</span>
+                  <span class="tag">E‑commerce</span>
+                  <span class="tag">SaaS</span>
+                </div>
+                <button class="btn" type="submit">Send Inquiry</button>
+              </div>
+              <div id="formStatus" class="hidden md:col-span-2 text-[color:var(--muted)]">Thank you—your request has been received.</div>
+            </form>
+          </div>
+          <aside class="card p-6">
+            <div class="font-semibold">Offices</div>
+            <p class="text-[color:var(--muted)] mt-2">New York, Paris, Dubai, Singapore</p>
+            <div class="divider my-6"></div>
+            <div class="font-semibold">Email</div>
+            <p class="text-[color:var(--muted)] mt-2">projects@ateliernoir.studio</p>
+            <div class="divider my-6"></div>
+            <div class="font-semibold">Social</div>
+            <div class="mt-2 flex gap-2">
+              <a class="tag" href="#">Instagram</a>
+              <a class="tag" href="#">LinkedIn</a>
+              <a class="tag" href="#">Dribbble</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Page (extended) -->
+    <section id="testimonials-more" class="scroll-section py-20 md:py-28">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <h2 class="title-xl text-3xl md:text-5xl mb-8">Client Stories</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card p-6">
+            <p class="text-lg">“They operate like an extension of our leadership team. The craft is evident in every commit and kerning pair.”</p>
+            <div class="mt-3 text-[color:var(--muted)]">Julien R., CEO, Helios Capital</div>
+          </div>
+          <div class="card p-6">
+            <p class="text-lg">“A masterclass in restraint and precision. Our brand finally sounds and feels like us—everywhere.”</p>
+            <div class="mt-3 text-[color:var(--muted)]">Mina K., Founder, Studio Kintaro</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="pb-24">
+      <div class="container-w mx-auto px-5 lg:px-10">
+        <div class="text-center card p-10">
+          <h3 class="title-xl text-2xl md:text-4xl">Have a vision worth building?</h3>
+          <p class="text-[color:var(--muted)] mt-2">We partner with founders and leaders who care about lasting value.</p>
+          <a href="#contact" class="btn mt-5">Begin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with site map (20+ pages/anchors) -->
+  <footer class="border-t border-white/10">
+    <div class="container-w mx-auto px-5 lg:px-10 py-16">
+      <div class="grid md:grid-cols-5 gap-8">
+        <div>
+          <div class="font-extrabold">ATELIER NOIR</div>
+          <p class="text-[color:var(--muted)] mt-2">Ultra‑luxury international digital studio. We design brands, build products, and craft web experiences.</p>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Studio</div>
+          <ul class="space-y-2 text-[color:var(--muted)]">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#studio">Capabilities</a></li>
+            <li><a href="#studio-more">Inside the Studio</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Services</div>
+          <ul class="space-y-2 text-[color:var(--muted)]">
+            <li><a href="#services">Overview</a></li>
+            <li><a href="#service-web">Web Development</a></li>
+            <li><a href="#service-uiux">UI/UX Design</a></li>
+            <li><a href="#service-brand">Brand Identity</a></li>
+            <li><a href="#service-mockups">Product Mockups</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Work</div>
+          <ul class="space-y-2 text-[color:var(--muted)]">
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#portfolio-web">Web Projects</a></li>
+            <li><a href="#portfolio-branding">Branding Projects</a></li>
+            <li><a href="#portfolio-uiux">UI/UX Projects</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#case-detail-1">Case Study 1</a></li>
+            <li><a href="#case-detail-2">Case Study 2</a></li>
+            <li><a href="#case-detail-3">Case Study 3</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-3">Resources</div>
+          <ul class="space-y-2 text-[color:var(--muted)]">
+            <li><a href="#technologies">Technologies</a></li>
+            <li><a href="#blog">Insights</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Start Project</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider my-8"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-[color:var(--muted)] text-sm">© 2026 ATELIER NOIR. All rights reserved.</div>
+        <div class="flex gap-3">
+          <span class="tag">Next.js</span>
+          <span class="tag">TailwindCSS</span>
+          <span class="tag">Three.js</span>
+          <span class="tag">Modern JS</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional lightweight 3D ambient using Three.js as a subtle background in hero (non-blocking) -->
+  <canvas id="bgWebGL" style="position:fixed; inset:0; z-index:-1; opacity:.18; pointer-events:none;"></canvas>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script>
+    // Subtle animated points for luxury ambiance
+    (function(){
+      const canvas = document.getElementById('bgWebGL');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
+      camera.position.z = 4;
+
+      const resize = () => {
+        renderer.setSize(innerWidth, innerHeight);
+        camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+      };
+      addEventListener('resize', resize); resize();
+
+      const geo = new THREE.BufferGeometry();
+      const count = 800;
+      const pos = new Float32Array(count*3);
+      for (let i=0;i<count;i++){
+        pos[i*3] = (Math.random()-0.5)*6;
+        pos[i*3+1] = (Math.random()-0.5)*4;
+        pos[i*3+2] = (Math.random()-0.5)*2;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({ color: 0xD4AF37, size: 0.01, transparent:true, opacity:0.7 });
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      let t = 0;
+      function animate(){
+        requestAnimationFrame(animate);
+        t += 0.0015;
+        points.rotation.y = t * 0.6;
+        points.rotation.x = Math.sin(t*0.5)*0.1;
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+  </script>
+
+  <!-- Interactions: mobile menu, reveal animations -->
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('opacity-100','translate-y-0');
+          e.target.style.transition = 'all .7s cubic-bezier(.2,.7,0,1)';
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.stagger > *').forEach(el => observer.observe(el));
+    // Smooth anchor offset fix for fixed header
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=> {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          const y = el.getBoundingClientRect().top + window.scrollY - 90;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
